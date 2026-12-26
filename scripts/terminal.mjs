@@ -41,7 +41,7 @@ ${[0.8, 1.05, 1.3, 1.55, 1.8].map((s, i) => `@keyframes l${i + 1}{0%{opacity:0}$
 }
 
 const svg = (w, h, title, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t"><title id="t">${escape(title)}</title>${body}</svg>\n`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none" role="img" aria-labelledby="t"><title id="t">${escape(title)}</title>${body}</svg>\n`;
 const image = (path, x, y, w, h, extra = "") =>
   `<image x="${x}" y="${y}" width="${w}" height="${h}" href="data:image/webp;base64,${base64(path)}"${extra}/>`;
 // The negative delay starts every project inside the same loop, waiting its turn.
@@ -56,9 +56,12 @@ function win(x, y, w, h, title, t, body, active = false) {
 <path d="M${x + w - 40} ${y + 10}h26M${x + w - 40} ${y + 20}h26" stroke="${active ? t.bg : "#efe9da"}" stroke-width="2" opacity=".7"/>${body}`;
 }
 
-/** The frame of the list, which runs through every image under the screen. */
+/**
+ * The frame of the list, which runs through every image under the screen. It
+ * spills over the edges so no seam shows when the images are scaled.
+ */
 const frame = (W, y, h, t) =>
-  `<rect x="${W - 6}" y="${y}" width="6" height="${h}" fill="${t.ink}"/><rect y="${y}" width="${W - 5}" height="${h}" fill="${t.ink}"/><rect x="2" y="${y}" width="${W - 9}" height="${h}" fill="${t.bg}"/>`;
+  `<rect x="1" y="${y}" width="${W - 7}" height="${h}" fill="${t.bg}"/><path d="M0 ${y}h2v${h}h-2zM${W - 7} ${y}h7v${h}h-7z" fill="${t.ink}"/>`;
 
 function screen(projects, repos, t, size) {
   const small = size === "small";
@@ -98,7 +101,7 @@ function screen(projects, repos, t, size) {
 <rect x="${desk.x + 5}" y="${desk.y + 5}" width="${desk.w}" height="${desk.h}" fill="${t.ink}"/>
 <rect x="${desk.x}" y="${desk.y}" width="${desk.w}" height="${desk.h}" fill="${t.desk}"/><rect x="${desk.x}" y="${desk.y}" width="${desk.w}" height="${desk.h}" fill="url(#dots)" stroke="${t.ink}" stroke-width="2"/>
 ${win(term.x, term.y, term.w, term.h, "terminal", t, logs.join(""))}
-<rect y="${listY - 2}" width="${W - 5}" height="2" fill="${t.ink}"/>${frame(W, listY, 16, t)}
+<rect y="${listY - 2}" width="${W - 5}" height="2" fill="${t.ink}"/>${frame(W, listY, 20, t)}
 ${image("assets/board/board.webp", board.x, board.y, board.w, board.w * (356 / 452))}${chips.join("")}
 <rect class="led" x="${desk.x + desk.w - 22}" y="${desk.y + desk.h - 14}" width="10" height="4" fill="${HOT}"/>`,
   );
@@ -119,7 +122,7 @@ ${lines.map((text, n) => `<text class="${selected ? "" : "soft"}" x="${x}" y="${
 ${project.url ? `<path d="M${W - 42} ${arrow + 7}l13 -13M${W - 40} ${arrow - 6}h11v11" fill="none" stroke="${selected ? t.bg : t.soft}" stroke-width="2.5"/>` : ""}`;
   return svg(
     W, H, `${project.name}: ${project.description}`,
-    `${styles(t, count)}${frame(W, 0, H, t)}${content(false)}
+    `${styles(t, count)}${frame(W, -4, H + 8, t)}${content(false)}
 ${turn(i, count, `<rect x="10" y="2" width="${W - 25}" height="${H - 4}" rx="2" fill="${t.ink}"/>${content(true)}`, " inv")}
 ${image(`assets/chips/${project.chip}.webp`, small ? 15 : 22, (H - chip) / 2, chip, chip)}`,
   );
@@ -127,7 +130,7 @@ ${image(`assets/chips/${project.chip}.webp`, small ? 15 : 22, (H - chip) / 2, ch
 
 const end = (t, size) => {
   const W = WIDTHS[size];
-  return svg(W, END, "", `<rect x="5" width="${W - 5}" height="${END}" fill="${t.ink}"/><rect width="${W - 5}" height="${END - 4}" fill="${t.ink}"/><rect x="2" width="${W - 9}" height="${END - 6}" fill="${t.bg}"/>`);
+  return svg(W, END, "", `<path d="M5 ${END - 6}h${W - 5}v6H5z" fill="${t.ink}"/><rect y="${END - 6}" width="${W - 5}" height="2" fill="${t.ink}"/>${frame(W, -4, END - 2, t)}`);
 };
 
 /** Every image of the section, by file name. */
