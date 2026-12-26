@@ -1,0 +1,13 @@
+{
+  "fps": 20,
+  "x": 0,
+  "y": 25,
+  "w": 342,
+  "h": 341,
+  "frames": {
+    "loudroom": 46,
+    "markflare": 46,
+    "simplecrm": 47,
+    "save-point": 46
+  }
+}
