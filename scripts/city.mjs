@@ -4,7 +4,7 @@
 import { FONT_FACE, HOT, MONO, THEMES } from "./theme.mjs";
 
 const W = 840;
-const H = 320;
+const H = 298;
 const FUTURE = 10; // weeks ahead, fading out
 const YAW = 0.24;
 const PITCH = 0.8;
@@ -60,7 +60,7 @@ export function city({ weeks, totalContributions }, themeName) {
     const X = x * Math.cos(YAW) + z * Math.sin(YAW);
     const Z = z * Math.cos(YAW) - x * Math.sin(YAW);
     const Y = (up - LOOK_Y) * Math.cos(PITCH) - Z * Math.sin(PITCH);
-    return [W / 2 + X * scale, H / 2 - Y * scale];
+    return [W / 2 + X * scale, H / 2 + 9 - Y * scale];
   };
   const path = (points) => `M${points.map(([x, y]) => `${round(x)} ${round(y)}`).join("L")}z`;
 

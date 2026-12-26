@@ -36,11 +36,11 @@ function slice(file, alt, url) {
   return `<a href="${url}">${picture}</a>`;
 }
 
-function writeReadme(projects) {
-  const site = "https://chaska.dev/#projects";
+function writeReadme(projects, more) {
+  const site = more.url;
   const list = [
     slice("screen", "Projects", site),
-    ...projects.map((p) => slice(`row-${p.chip}`, `${p.name}: ${p.description}`, p.url ?? site)),
+    ...[...projects, more].map((p) => slice(`row-${p.chip}`, `${p.name}: ${p.description}`, p.url)),
     slice("end", "", site),
   ].join("");
   const file = new URL("README.md", root);
@@ -51,13 +51,23 @@ function writeReadme(projects) {
   if (next !== current) writeFileSync(file, next);
 }
 
-const projects = JSON.parse(readFileSync(new URL("projects.json", root), "utf8"));
+// Projects with a public repository get a row each. The rest share the last one.
+const all = JSON.parse(readFileSync(new URL("projects.json", root), "utf8"));
+const projects = all.filter((p) => p.repo);
+const elsewhere = all.filter((p) => !p.repo);
+const more = {
+  name: "More on chaska.dev",
+  chip: "more",
+  url: "https://chaska.dev/#projects",
+  description: elsewhere.map((p) => p.name).join(", "),
+  more: elsewhere,
+};
 const profile = await fetchProfile();
-const files = terminal(projects, profile.repositories.nodes);
+const files = terminal(projects, more, profile.repositories.nodes);
 for (const theme of Object.keys(THEMES)) files[`city-${theme}`] = city(profile.contributionsCollection.contributionCalendar, theme);
 
 const dist = new URL("dist/", root);
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 for (const [name, svg] of Object.entries(files)) writeFileSync(new URL(`${name}.svg`, dist), svg);
-writeReadme(projects);
+writeReadme(projects, more);
