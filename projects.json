@@ -1,0 +1,61 @@
+[
+  {
+    "name": "Inalerts",
+    "chip": "inalerts",
+    "description": "An early warning system that uses AI to help schools spot problems sooner",
+    "stack": ["Django", "AWS", "MQTT", "ESP32"]
+  },
+  {
+    "name": "SimpleCRM",
+    "chip": "simplecrm",
+    "repo": "SimpleCRM",
+    "url": "https://github.com/chaska-dev/SimpleCRM",
+    "description": "A self-hosted personal CRM, with an MCP server so AI agents can use it too",
+    "stack": ["Django", "Astro", "PostgreSQL", "Docker"]
+  },
+  {
+    "name": "Orianna",
+    "chip": "orianna",
+    "url": "https://orianna.net",
+    "description": "An AI \"digital employee\" for small businesses in Antofagasta",
+    "stack": ["Django", "Astro", "Qwen3", "Whisper"]
+  },
+  {
+    "name": "Markflare",
+    "chip": "markflare",
+    "repo": "Markflare",
+    "url": "https://github.com/chaska-dev/Markflare",
+    "description": "A block-based notes workspace that runs on Cloudflare",
+    "stack": ["React", "TypeScript", "Hono", "D1"]
+  },
+  {
+    "name": "Save Point",
+    "chip": "save-point",
+    "repo": "Save-Point",
+    "url": "https://github.com/chaska-dev/Save-Point",
+    "description": "A tiny native music player for Windows, written in Rust",
+    "stack": ["Rust", "Slint", "SQLite", "OBS"]
+  },
+  {
+    "name": "Loudroom",
+    "chip": "loudroom",
+    "repo": "loudroom",
+    "url": "https://github.com/chaska-dev/loudroom",
+    "description": "Your Discord voice channel on stream: characters that light up as people talk",
+    "stack": ["Rust", "Axum", "WebSocket", "OBS"]
+  },
+  {
+    "name": "HoloCards",
+    "chip": "holocards",
+    "url": "https://holocards.pages.dev",
+    "description": "A studio for holographic card effects you can export and use in OBS",
+    "stack": ["WebGL2", "Astro", "TypeScript"]
+  },
+  {
+    "name": "My Steam Community",
+    "chip": "my-steam-community",
+    "url": "https://steamcommunity.chaska.dev",
+    "description": "Turns any Steam profile into a holographic card you can download",
+    "stack": ["Astro", "Three.js", "Hono", "Steam API"]
+  }
+]
