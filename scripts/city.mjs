@@ -6,10 +6,12 @@ import { FONT_FACE, HOT, MONO, THEMES } from "./theme.mjs";
 const W = 840;
 const H = 298;
 const FUTURE = 10; // weeks ahead, fading out
-const YAW = 0.24;
-const PITCH = 0.8;
+// Turned towards today, which ends up closer, and almost seen from the side.
+const YAW = -0.265;
+const PITCH = 0.5;
 const LOOK_Y = 1.7;
 const SIZE = 0.78 / 2; // half the side of a building
+const NEAR = Math.sign(-YAW); // which side of a building shows: 1 the next week's, -1 the last one's
 
 const round = (n) => Math.round(n * 10) / 10;
 
@@ -39,7 +41,7 @@ function shade(hex, normal) {
   return `#${channels.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
 }
 
-const FACES = { t: [0, 1, 0], f: [Math.sin(YAW), 0, Math.cos(YAW)], s: [-Math.cos(YAW), 0, Math.sin(YAW)] };
+const FACES = { t: [0, 1, 0], f: [Math.sin(YAW), 0, Math.cos(YAW)], s: [NEAR * Math.cos(YAW), 0, Math.abs(Math.sin(YAW))] };
 
 // ---------------------------------------------------------------- city
 
@@ -52,7 +54,7 @@ export function city({ weeks, totalContributions }, themeName) {
   const heightOf = (count) => (count ? 0.6 + 6.4 * Math.sqrt(count / top) : FLAT);
 
   const r = (weeks.length + FUTURE) / 2;
-  const halfY = Math.max(6.4, ((r + 1.8) * H) / W, r * Math.sin(YAW) * Math.sin(PITCH) + 4.6);
+  const halfY = Math.max(6.4, ((r + 1.8) * H) / W, r * Math.abs(Math.sin(YAW)) * Math.sin(PITCH) + 4.6);
   const scale = H / 2 / halfY;
   const project = (week, up, day) => {
     const x = week - (r - 0.5);
@@ -69,12 +71,12 @@ export function city({ weeks, totalContributions }, themeName) {
   const front = (w, d, up) =>
     path([project(w - SIZE, up, d + SIZE), project(w + SIZE, up, d + SIZE), project(w + SIZE, 0, d + SIZE), project(w - SIZE, 0, d + SIZE)]);
   const side = (w, d, up) =>
-    path([project(w - SIZE, up, d - SIZE), project(w - SIZE, up, d + SIZE), project(w - SIZE, 0, d + SIZE), project(w - SIZE, 0, d - SIZE)]);
+    path([project(w + NEAR * SIZE, up, d - SIZE), project(w + NEAR * SIZE, up, d + SIZE), project(w + NEAR * SIZE, 0, d + SIZE), project(w + NEAR * SIZE, 0, d - SIZE)]);
 
   // Far to near. A building rises from the ground as the page opens; where
   // CSS cannot animate paths, it is simply there.
   const buildings = [...days]
-    .sort((a, b) => b.w - a.w || a.weekday - b.weekday)
+    .sort((a, b) => NEAR * (a.w - b.w) || a.weekday - b.weekday)
     .map((day) => {
       const count = day.contributionCount;
       const up = heightOf(count);
