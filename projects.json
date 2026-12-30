@@ -45,6 +45,14 @@
     "stack": ["Rust", "Axum", "WebSocket", "OBS"]
   },
   {
+    "name": "Lente",
+    "chip": "lente",
+    "repo": "lente",
+    "url": "https://github.com/chaska-dev/lente",
+    "description": "Several accounts of any website in one window, each with its own session",
+    "stack": ["Rust", "Slint", "WebView2"]
+  },
+  {
     "name": "HoloCards",
     "chip": "holocards",
     "url": "https://holocards.pages.dev",
