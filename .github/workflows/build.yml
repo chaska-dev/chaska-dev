@@ -2,7 +2,9 @@ name: Build profile images
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    # Every 12 hours, after midnight and noon in Chile. GitHub can start these
+    # runs hours late, so a single one a day left the count far behind.
+    - cron: "23 3,15 * * *"
   workflow_dispatch:
   push:
     branches: [main]
